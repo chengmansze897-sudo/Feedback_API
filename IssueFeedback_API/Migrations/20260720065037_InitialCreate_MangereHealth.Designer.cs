@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace IssueFeedback_API.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20260612023410_AddCommentsTable")]
-    partial class AddCommentsTable
+    [Migration("20260720065037_InitialCreate_MangereHealth")]
+    partial class InitialCreate_MangereHealth
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,6 +24,37 @@ namespace IssueFeedback_API.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("IssueFeedback_API.Model.Building", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Buildings", (string)null);
+                });
 
             modelBuilder.Entity("IssueFeedback_API.Model.Comment", b =>
                 {
@@ -51,9 +82,38 @@ namespace IssueFeedback_API.Migrations
 
                     b.HasKey("CommentId");
 
+                    b.HasIndex("CreatedById");
+
                     b.HasIndex("IssueId");
 
-                    b.ToTable("Comments");
+                    b.ToTable("Comments", (string)null);
+                });
+
+            modelBuilder.Entity("IssueFeedback_API.Model.ContractorType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContractorTypes", (string)null);
                 });
 
             modelBuilder.Entity("IssueFeedback_API.Model.FileAttachment", b =>
@@ -69,6 +129,10 @@ namespace IssueFeedback_API.Migrations
 
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("FileType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("ItemId")
                         .HasColumnType("int");
@@ -86,7 +150,7 @@ namespace IssueFeedback_API.Migrations
 
                     b.HasKey("FileId");
 
-                    b.ToTable("FileAttachments");
+                    b.ToTable("FileAttachments", (string)null);
                 });
 
             modelBuilder.Entity("IssueFeedback_API.Model.Issue", b =>
@@ -105,11 +169,43 @@ namespace IssueFeedback_API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("BuildingId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ClosedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("CompanyId");
+
+                    b.Property<DateTime?>("CompletedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ContactEmail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContactName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContactPhone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ContractorTypeId")
+                        .HasColumnType("int");
+
                     b.Property<int>("CreatedById")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("CustomDataJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("EstimateMinutes")
                         .HasColumnType("int");
@@ -124,6 +220,10 @@ namespace IssueFeedback_API.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("IssueDescription")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("IssueNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -156,6 +256,9 @@ namespace IssueFeedback_API.Migrations
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int?>("OrganisationId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("OwnerId")
                         .HasColumnType("int");
 
@@ -172,9 +275,22 @@ namespace IssueFeedback_API.Migrations
                     b.Property<int?>("SolutionId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("SupplierId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TenancyId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Urgency")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("UserAgent")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
 
                     b.HasKey("IssueId");
 
@@ -190,7 +306,9 @@ namespace IssueFeedback_API.Migrations
 
                     b.HasIndex("SolutionId");
 
-                    b.ToTable("Issues");
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Issues", (string)null);
                 });
 
             modelBuilder.Entity("IssueFeedback_API.Model.IssueCategory", b =>
@@ -267,39 +385,41 @@ namespace IssueFeedback_API.Migrations
 
                     b.HasKey("StatusId");
 
-                    b.ToTable("IssueStatuses");
+                    b.ToTable("IssueStatuses", (string)null);
                 });
 
             modelBuilder.Entity("IssueFeedback_API.Model.IssueType", b =>
                 {
-                    b.Property<int>("TypeId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TypeId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<bool?>("ShowInFeedbackSystem")
+                    b.Property<bool>("Active")
                         .HasColumnType("bit");
 
-                    b.Property<string>("TypeDescription")
+                    b.Property<string>("CustomFieldsJson")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("TypeIcon")
+                    b.Property<int?>("DefaultContractorTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("TypeImage")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("TypeTitle")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<bool>("RequiresContractorType")
+                        .HasColumnType("bit");
 
-                    b.HasKey("TypeId");
+                    b.HasKey("Id");
 
-                    b.ToTable("IssueTypes");
+                    b.ToTable("IssueTypes", (string)null);
                 });
 
             modelBuilder.Entity("IssueFeedback_API.Model.Note", b =>
@@ -331,7 +451,42 @@ namespace IssueFeedback_API.Migrations
 
                     b.HasKey("NoteId");
 
-                    b.ToTable("Notes");
+                    b.ToTable("Notes", (string)null);
+                });
+
+            modelBuilder.Entity("IssueFeedback_API.Model.Organisation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EmailDomain")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Organisations", (string)null);
                 });
 
             modelBuilder.Entity("IssueFeedback_API.Model.Solution", b =>
@@ -342,23 +497,56 @@ namespace IssueFeedback_API.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SolutionId"));
 
+                    b.Property<int?>("ClientAdministratorId")
+                        .HasColumnType("int");
+
                     b.Property<int>("ClientId")
                         .HasColumnType("int");
 
+                    b.Property<string>("DevelopmentUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EmailAddressNotifications")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastActivityDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LinkedURL")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MockupUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("RelatedTaskId")
+                        .HasColumnType("int");
 
                     b.Property<string>("SolutionDescription")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid>("SolutionGuid")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("SolutionTitle")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("StatusId")
+                        .HasColumnType("int");
+
+                    b.Property<bool?>("StripEndingNumbers")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("TotalEstimate")
+                        .HasColumnType("int");
+
                     b.HasKey("SolutionId");
 
-                    b.ToTable("Solutions");
+                    b.ToTable("Solutions", (string)null);
                 });
 
             modelBuilder.Entity("IssueFeedback_API.Model.SolutionComponent", b =>
@@ -372,28 +560,193 @@ namespace IssueFeedback_API.Migrations
                     b.Property<string>("ComponentDescription")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ComponentMockupPageName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ComponentTitle")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("ComponentTypeId")
+                        .HasColumnType("int");
+
                     b.Property<string>("ComponentUrl")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ParentId")
+                        .HasColumnType("int");
 
                     b.Property<int>("SolutionId")
                         .HasColumnType("int");
 
                     b.HasKey("ComponentId");
 
-                    b.ToTable("SolutionComponents");
+                    b.HasIndex("SolutionId");
+
+                    b.ToTable("SolutionComponents", (string)null);
+                });
+
+            modelBuilder.Entity("IssueFeedback_API.Model.Supplier", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("CompanyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContactName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Suppliers", (string)null);
+                });
+
+            modelBuilder.Entity("IssueFeedback_API.Model.Tenancy", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("BuildingId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Level")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LocationDescription")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("OrganisationId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Tenancies", (string)null);
+                });
+
+            modelBuilder.Entity("IssueFeedback_API.Model.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("PersonID");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("AutoCreateTasks")
+                        .HasColumnType("bit")
+                        .HasColumnName("AutoCreateTasks");
+
+                    b.Property<int>("CompanyId")
+                        .HasColumnType("int")
+                        .HasColumnName("CompanyID");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("createdDate");
+
+                    b.Property<int>("CreatedById")
+                        .HasColumnType("int")
+                        .HasColumnName("createdByID");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("EmailAddress");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("FirstName");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("LastName");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("PasswordHash");
+
+                    b.Property<bool?>("PreventAutoCreateTask")
+                        .HasColumnType("bit")
+                        .HasColumnName("PreventAutoCreateTask");
+
+                    b.Property<string>("ResetToken")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("ResetToken");
+
+                    b.Property<DateTime?>("ResetTokenExpiry")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("ResetTokenExpiry");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("Role");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tblPerson", (string)null);
                 });
 
             modelBuilder.Entity("IssueFeedback_API.Model.Comment", b =>
                 {
+                    b.HasOne("IssueFeedback_API.Model.User", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("IssueFeedback_API.Model.Issue", "Issue")
                         .WithMany()
                         .HasForeignKey("IssueId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("CreatedBy");
 
                     b.Navigation("Issue");
                 });
@@ -432,6 +785,10 @@ namespace IssueFeedback_API.Migrations
                         .WithMany()
                         .HasForeignKey("SolutionId");
 
+                    b.HasOne("IssueFeedback_API.Model.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
                     b.Navigation("IssueCategory");
 
                     b.Navigation("IssuePriority");
@@ -443,6 +800,19 @@ namespace IssueFeedback_API.Migrations
                     b.Navigation("Solution");
 
                     b.Navigation("SolutionComponent");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("IssueFeedback_API.Model.SolutionComponent", b =>
+                {
+                    b.HasOne("IssueFeedback_API.Model.Solution", "Solution")
+                        .WithMany()
+                        .HasForeignKey("SolutionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Solution");
                 });
 #pragma warning restore 612, 618
         }

@@ -9,7 +9,8 @@
         public DateTime CreatedAt { get; set; }
         public bool IsPublic { get; set; }
 
-        
-        public Issue Issue { get; set; }
+        // 导航属性（改成可空）
+        public Issue? Issue { get; set; }
+        public User? CreatedBy { get; set; }
     }
 }

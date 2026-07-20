@@ -9,6 +9,7 @@ namespace IssueFeedback_API.Model
         public int ObjectTypeId { get; set; }
         public string OriginalFileName { get; set; } = string.Empty;
         public string SavedAsFileName { get; set; } = string.Empty;
+        public string FileType { get; set; } = string.Empty;
         public DateTime? CreatedDate { get; set; }
         public int? CreatedById { get; set; }
     }
